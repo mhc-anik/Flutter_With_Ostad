@@ -60,59 +60,70 @@ class _calculatorAppState extends State<calculatorApp> {
         centerTitle: true,
         backgroundColor: Colors.blueAccent,
       ),
-      body: Expanded(
-
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(20.0),
-              child: Container(
-                decoration: BoxDecoration(
-                  color: Colors.blueAccent,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                alignment: Alignment.bottomRight,
-                child: Padding(
-                  padding: const EdgeInsets.all(10.0),
-                  child: Text(_output,style: TextStyle(fontSize: 70,fontWeight: FontWeight.bold),),
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.blueAccent,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              alignment: Alignment.bottomRight,
+              child: Padding(
+                padding: const EdgeInsets.all(10.0),
+                child: Column(
+                  children: [
+                    (_ope.isNotEmpty && _input.isNotEmpty) ?
+                      Text("${num1 % 1 == 0 ? num1.toInt() : num1} $_ope $_input",
+                        style: TextStyle(
+                          fontSize: 25,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),):SizedBox(),
+                    Text(_output.contains('.') && double.tryParse(_output) != null && double.parse(_output) % 1 == 0
+                        ? double.parse(_output).toInt().toString()
+                        : _output,
+                        style: TextStyle(fontSize: 70,fontWeight: FontWeight.bold),),
+                  ],
                 ),
               ),
             ),
-            Row(
-              children: [
-                calculatorButton(text: "7", onClick: ()=> _buttonPressed("7")),
-                calculatorButton(text: "8", onClick: ()=> _buttonPressed("8")),
-                calculatorButton(text: "9", onClick: ()=> _buttonPressed("9")),
-                calculatorButton(text: "*", onClick: ()=> _buttonPressed("*"),color: Colors.orange,),
-              ],
-            ),
-            Row(
-              children: [
-                calculatorButton(text: "4", onClick: ()=> _buttonPressed("4")),
-                calculatorButton(text: "5", onClick: ()=> _buttonPressed("5")),
-                calculatorButton(text: "6", onClick: ()=> _buttonPressed("6")),
-                calculatorButton(text: "/", onClick: ()=> _buttonPressed("/"),color: Colors.orange,),
-              ],
-            ),
-            Row(
-              children: [
-                calculatorButton(text: "1", onClick: ()=> _buttonPressed("1")),
-                calculatorButton(text: "2", onClick: ()=> _buttonPressed("2")),
-                calculatorButton(text: "3", onClick: ()=> _buttonPressed("3")),
-                calculatorButton(text: "+", onClick: ()=> _buttonPressed("+"),color: Colors.orange,),
-              ],
-            ),
-            Row(
-              children: [
-                calculatorButton(text: "C", onClick: ()=> _buttonPressed("C")),
-                calculatorButton(text: "0", onClick: ()=> _buttonPressed("0")),
-                calculatorButton(text: "=", onClick: ()=> _buttonPressed("="),color: Colors.orange,),
-                calculatorButton(text: "-", onClick: ()=> _buttonPressed("-"),color: Colors.orange,),
-              ],
-            ),
-          ],
-        ),
+          ),
+          Row(
+            children: [
+              calculatorButton(text: "7", onClick: ()=> _buttonPressed("7")),
+              calculatorButton(text: "8", onClick: ()=> _buttonPressed("8")),
+              calculatorButton(text: "9", onClick: ()=> _buttonPressed("9")),
+              calculatorButton(text: "*", onClick: ()=> _buttonPressed("*"),color: Colors.orange,),
+            ],
+          ),
+          Row(
+            children: [
+              calculatorButton(text: "4", onClick: ()=> _buttonPressed("4")),
+              calculatorButton(text: "5", onClick: ()=> _buttonPressed("5")),
+              calculatorButton(text: "6", onClick: ()=> _buttonPressed("6")),
+              calculatorButton(text: "/", onClick: ()=> _buttonPressed("/"),color: Colors.orange,),
+            ],
+          ),
+          Row(
+            children: [
+              calculatorButton(text: "1", onClick: ()=> _buttonPressed("1")),
+              calculatorButton(text: "2", onClick: ()=> _buttonPressed("2")),
+              calculatorButton(text: "3", onClick: ()=> _buttonPressed("3")),
+              calculatorButton(text: "+", onClick: ()=> _buttonPressed("+"),color: Colors.orange,),
+            ],
+          ),
+          Row(
+            children: [
+              calculatorButton(text: "C", onClick: ()=> _buttonPressed("C")),
+              calculatorButton(text: "0", onClick: ()=> _buttonPressed("0")),
+              calculatorButton(text: "=", onClick: ()=> _buttonPressed("="),color: Colors.orange,),
+              calculatorButton(text: "-", onClick: ()=> _buttonPressed("-"),color: Colors.orange,),
+            ],
+          ),
+        ],
       ),
     );
   }

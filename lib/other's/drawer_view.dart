@@ -1,6 +1,3 @@
-import 'package:appanik/Assainment_module_10/assainment_mod_10.dart';
-import 'package:appanik/aleart_dialog.dart';
-import 'package:appanik/basic_app.dart';
 import 'package:flutter/material.dart';
 
 class drawer_view extends StatelessWidget {
