@@ -21,3 +21,11 @@ git push -u origin main
 git remote add origin https://github.com/mhc-anik/Flutter_With_Ostad.git
 git branch -M main
 git push -u origin main
+
+
+===========================
+creating Windows app :
+command for terminal
+--------------------------
+flutter build windows
+===========================
